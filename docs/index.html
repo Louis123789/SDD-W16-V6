@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自傳改寫小幫手（GitHub Pages 靜態版）</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; line-height: 1.6; }
+    textarea, select, button { width: 100%; margin-top: 8px; padding: 10px; font-size: 16px; box-sizing: border-box; }
+    button { background: #2da44e; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    button:hover { background: #2c974b; }
+    .box { margin-top: 20px; padding: 16px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>自傳改寫小幫手</h1>
+  <p>此為 GitHub Pages 靜態示範版（使用前端模擬改寫，無須後端 API）。</p>
+
+  <label for="tone">選擇語氣：</label>
+  <select id="tone">
+    <option value="正式">正式</option>
+    <option value="親切">親切</option>
+    <option value="簡潔">簡潔</option>
+    <option value="熱情">熱情</option>
+    <option value="謙虛">謙虛</option>
+    <option value="自信">自信</option>
+  </select>
+
+  <label for="input">輸入自傳內容（50～800 字）：</label>
+  <textarea id="input" rows="6" placeholder="請貼上你的自傳文字..."></textarea>
+
+  <button onclick="runPolish()">開始改寫</button>
+  <div id="result" class="box" style="display:none;"></div>
+
+  <script>
+    function runPolish() {
+      const text = document.getElementById("input").value.trim();
+      const tone = document.getElementById("tone").value;
+      const resultEl = document.getElementById("result");
+      resultEl.style.display = "block";
+
+      if (text.length < 50) {
+        resultEl.textContent = "內容太短，請至少輸入 50 字。";
+        return;
+      }
+      if (text.length > 800) {
+        resultEl.textContent = "內容太長，請控制在 800 字以內。";
+        return;
+      }
+
+      const rewrite = `【${tone}語氣改寫】\n${text}\n\n（靜態版示範：已依「${tone}」語氣調整呈現）`;
+      const suggestions = [
+        "補充具體成果或數據",
+        "確認段落銜接流暢",
+        "送出前再自行通讀一遍"
+      ];
+      resultEl.textContent =
+        `改寫完成，共 ${rewrite.length} 字。\n\n${rewrite}\n\n建議：\n- ${suggestions.join("\n- ")}`;
+    }
+  </script>
+</body>
+</html>
