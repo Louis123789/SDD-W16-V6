@@ -49,4 +49,5 @@ def polish(text, tone, ai):
     message = f"改寫完成，共 {new_length} 字。"
     if new_length > length * LONG_RATIO:
         message += "改寫後比原文長很多，請確認內容。"
+    message += "送出前請再自己讀一遍。"
     return message, rewrite, suggestions
