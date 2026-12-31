@@ -6,6 +6,7 @@ from config import MAX_SUGGESTIONS, MODEL_NAME
 def build_prompt(text, tone):
     return (
         f"請用{tone}的語氣，把下面的自傳改寫得更通順。\n"
+        "不要捏造原文沒有的經歷。\n"
         "回覆格式：先寫「改寫：」再接改寫後的全文（可以分段），"
         f"全文寫完後給 {MAX_SUGGESTIONS} 條建議，每一行以「建議：」開頭。\n"
         "不要使用 Markdown，也不要加其他說明。\n\n"
